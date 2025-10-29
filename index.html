@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Data Mahasiswa (HTML/CSS Dasar)</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-layout">
+
+            <div class="form-column">
+                <div class="card">
+                    <h2>Input Data</h2> 
+                    <form id="form-mahasiswa">
+                        <div class="form-grup">
+                            <label for="nama" class="form-label">NAMA LENGKAP</label>
+                            <input type="text" class="form-input" id="nama" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="nim" class="form-label">NIM</label>
+                            <input type="text" class="form-input" id="nim" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="semester" class="form-label">SEMESTER</label>
+                            <input type="number" class="form-input" id="semester" min="1" max="14" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="prodi" class="form-label">PROGRAM STUDI</label>
+                            <select class="form-select" id="prodi" required>
+                                <option value="" disabled selected>-- Pilih --</option>
+                                <option value="Teknik Informatika">Teknik Informatika</option>
+                                <option value="Teknik Mesin">Teknik Mesin</option>
+                                <option value="Manajemen">Manajemen</option>
+                                <option value="Teknik Geologi">Teknik Geologi</option>
+                                <option value="Teknik Sipil">Teknik Sipil</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label for="email" class="form-label">EMAIL</label>
+                            <input type="email" class="form-input" id="email" required>
+                        </div>
+                        <button type="submit" class="btn-kirim">KIRIM DATA</button>
+                        <p class="form-note">
+                            <strong>💡Isi data mahasiswa dengan benar.</strong>
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="info-column">
+                
+                <div class="card info-box"> 
+                    <h4>Informasi Pengiriman</h4>
+                    <p>Apa yang terjadi saat Anda klik "Kirim Data"?</p>
+                    <hr>
+                    <ul>
+                        <li>Data ditampilkan di console.</li>
+                        <li>Data disimpan di array.</li>
+                        <li>Jumlah data di-update.</li>
+                        <li>Form akan kosong kembali.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h2>Tabel Mahasiswa</h2>
+                    
+                    <div class="table-container">
+                        <table class="tabel-mahasiswa">
+                            <thead>
+                                <tr>
+                                    <th>NO</th>
+                                    <th>NAMA</th>
+                                    <th>INFO</th> 
+                                </tr>
+                            </thead>
+                            <tbody id="tabel-body">
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">Belum ada data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Variabel Global untuk menyimpan data
+        let databaseMahasiswa = [];
+
+        // 2. Seleksi Elemen DOM
+        const form = document.getElementById('form-mahasiswa');
+        const inputNama = document.getElementById('nama');
+        const inputNim = document.getElementById('nim');
+        const inputSemester = document.getElementById('semester');
+        const inputProdi = document.getElementById('prodi');
+        const inputEmail = document.getElementById('email');
+        const tabelBody = document.getElementById('tabel-body');
+
+        // 3. Event Listener untuk form submission
+        form.addEventListener('submit', function(event) {
+            // Mencegah halaman refresh saat form disubmit
+            event.preventDefault(); 
+
+            // 4. Mengambil nilai (value) dari setiap input
+            const nama = inputNama.value;
+            const nim = inputNim.value;
+            const semester = inputSemester.value;
+            const prodi = inputProdi.value;
+            const email = inputEmail.value;
+
+            // 5. Membuat objek mahasiswa baru
+            // (URUTAN DIUBAH SESUAI GAMBAR CONSOLE)
+            const mahasiswaBaru = {
+                email: email,
+                nama: nama,
+                nim: nim,
+                prodi: prodi,
+                semester: semester
+            };
+
+            // 6. Memenuhi persyaratan dari "Informasi Pengiriman"
+            
+            // (TEKS DIUBAH SESUAI GAMBAR CONSOLE)
+            console.log("--- Contoh Data yang masuk di console ---");
+            console.log(mahasiswaBaru);
+
+            // Persyaratan 2: Data disimpan di array
+            databaseMahasiswa.push(mahasiswaBaru);
+            console.log("Database Array Saat Ini:", databaseMahasiswa);
+
+            // Memanggil fungsi untuk update tabel dan jumlah data
+            renderTabel();
+
+            // Persyaratan 4: Form akan kosong kembali
+            form.reset();
+        });
+
+        // 7. Fungsi untuk me-render ulang tabel (Sudah di-edit)
+        function renderTabel() {
+            // Kosongkan isi tabel body terlebih dahulu
+            tabelBody.innerHTML = "";
+
+            // Jika tidak ada data di database
+            if (databaseMahasiswa.length === 0) {
+                tabelBody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">Belum ada data...</td></tr>';
+            } else {
+                // Loop setiap data di database dan buat baris tabel baru
+                databaseMahasiswa.forEach((mahasiswa, index) => {
+                    // Buat baris (tr) baru
+                    const barisBaru = document.createElement('tr');
+
+                    // Buat sel (td) untuk Nomor
+                    const selNo = document.createElement('td');
+                    selNo.textContent = index + 1; // index dimulai dari 0, jadi + 1
+                    barisBaru.appendChild(selNo);
+
+                    // Buat sel (td) untuk Nama
+                    const selNama = document.createElement('td');
+                    selNama.textContent = mahasiswa.nama;
+                    barisBaru.appendChild(selNama);
+
+                    // Buat sel (td) untuk Info Prodi dan Semester (Atas-Bawah)
+                    const selInfo = document.createElement('td');
+                    selInfo.innerHTML = `${mahasiswa.prodi}<br><small class="text-muted">Semester ${mahasiswa.semester}</small>`;
+                    barisBaru.appendChild(selInfo);
+
+                    // Masukkan baris baru ke dalam tabel body
+                    tabelBody.appendChild(barisBaru);
+                });
+            }
+        }
+
+    </script>
+</body>
+</html>
